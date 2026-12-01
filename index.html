@@ -1,38 +1,1010 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#354635">
-  <meta name="description" content="Maison Flora, roses choisies et plantes de jardin en Algérie. Découvrez notre sélection botanique et cultivez votre petit bonheur. Prix en dinars algériens.">
-  <title>Maison Flora — La nature, avec délicatesse.</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
-</head>
-<body>
-  <div class="announcement"><span>Un peu de nature, beaucoup de bonheur.</span><span>Livraison offerte dès 12 000 DA <span aria-hidden="true">↗</span></span></div>
-  <header class="site-header">
-    <a class="brand" href="#" aria-label="Maison Flora, accueil"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 44V20m0 15C5 36 4 24 4 24s14-3 16 11Zm0-8C35 28 36 16 36 16s-14-3-16 11ZM20 20C7 17 10 5 10 5s12 2 10 15Zm0 0C33 17 30 5 30 5s-12 2-10 15Z"/></svg><span>maison flora<small>L’ART DE CULTIVER LE BEAU</small></span></a>
-    <nav class="desktop-nav" aria-label="Navigation principale"><a class="active" href="#">Accueil</a><a href="#collection" data-nav-filter="all">La boutique</a><a href="#collection" data-nav-filter="roses">Nos roses</a><a href="#collection" data-nav-filter="plantes">Plantes de jardin</a><a href="#maison">Notre maison</a></nav>
-    <div class="header-actions"><button class="icon-button" id="search-toggle" aria-label="Rechercher" aria-expanded="false"><svg><use href="#i-search"/></svg></button><button class="icon-button favorites-toggle" aria-label="Afficher mes favoris" aria-pressed="false"><svg><use href="#i-heart"/></svg><span class="favorite-dot" hidden></span></button><button class="icon-button cart-toggle" aria-label="Ouvrir le panier"><svg><use href="#i-bag"/></svg><span id="cart-count">0</span></button><button class="icon-button menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false"><svg><use href="#i-menu"/></svg></button></div>
-  </header>
-  <div class="search-panel" hidden><label for="search">Que souhaitez-vous faire fleurir ?</label><div><input type="search" id="search" placeholder="Un rosier, de la lavande…"><button id="search-submit" class="text-button">Rechercher <span>↗</span></button></div></div>
-  <nav class="mobile-nav" aria-label="Navigation mobile" hidden><a href="#collection" data-nav-filter="all">La boutique</a><a href="#collection" data-nav-filter="roses">Nos roses</a><a href="#collection" data-nav-filter="plantes">Plantes de jardin</a><a href="#maison">Notre maison</a></nav>
-  <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy"><p class="eyebrow"><span class="tiny-leaf">✳</span> UNE MAISON, MILLE FAÇONS DE FLEURIR</p><h1 id="hero-title">La nature,<br>avec <em>délicatesse.</em></h1><p class="hero-description">Des roses d’exception et des plantes de caractère,<br class="desktop-break"> choisies avec amour pour faire fleurir vos espaces<br class="desktop-break"> et vos petits bonheurs.</p><a class="button primary" href="#collection">Explorer la collection <span>↗</span></a><div class="hero-proof"><div class="proof-flower">✺</div><p>Élevées avec soin.<br><strong>Aimées pour longtemps.</strong></p><span class="proof-line"></span><span class="handwritten">Naturellement vôtre.</span></div></div>
-      <div class="hero-image"><img src="assets/rose-garden.jpg" alt="Roses de jardin rose poudré baignées de lumière" fetchpriority="high"><div class="image-shade"></div><span class="image-caption">LE BONHEUR PREND RACINE.</span><div class="garden-seal"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circle" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs><text><textPath href="#circle">CULTIVÉ AVEC AMOUR · DEPUIS 2020 · </textPath></text></svg><span>✳</span></div><div class="photo-note"><span class="note-line"></span> La beauté, à l’état naturel.</div><div class="hero-image-bottom"><span>01 <span class="slide-line"></span> 03</span><span>ROSIERS DE JARDIN</span></div></div>
-    </section>
-    <section class="benefits" aria-label="Nos engagements"><div><svg><use href="#i-leaf"/></svg><span>Des plantes saines<small>Élevées avec soin et passion</small></span></div><div><svg><use href="#i-truck"/></svg><span>Livraison soignée<small>Jusqu’à votre porte, en Algérie</small></span></div><div><svg><use href="#i-pot"/></svg><span>Des conseils qui font grandir<small>À vos côtés, même après l’achat</small></span></div><div><svg><use href="#i-shield"/></svg><span>Paiement à la livraison<small>Commandez en toute sérénité</small></span></div></section>
-    <section class="collection section-container" id="collection" aria-labelledby="collection-title"><div class="section-heading"><div><p class="eyebrow">LA SÉLECTION MAISON FLORA</p><h2 id="collection-title">Vos prochains <em>coups de cœur.</em></h2></div><a href="#products" class="underlined-link" id="view-all">Toute la collection <span>↗</span></a></div><div class="collection-toolbar"><div class="filters" role="group" aria-label="Filtrer la collection"><button class="filter active" data-filter="all" aria-pressed="true">Tout découvrir <span>06</span></button><button class="filter" data-filter="roses" aria-pressed="false">Nos roses</button><button class="filter" data-filter="plantes" aria-pressed="false">Plantes de jardin</button><button class="filter" data-filter="favorites" aria-pressed="false">Mes favoris <svg><use href="#i-heart"/></svg></button></div><span class="selection-note"><span></span> Une sélection qui suit les saisons</span></div><div class="products" id="products" aria-live="polite"></div><p id="empty-state" hidden>Aucune plante ne correspond à votre recherche. <button class="text-button" id="reset-filters">Tout découvrir ↗</button></p><div class="collection-bottom"><span>Un jardin qui vous ressemble commence ici.</span><button class="underlined-link" id="show-more">Découvrir plus de plantes <span>↓</span></button></div></section>
-    <section class="story section-container" id="maison"><div class="story-image"><img src="assets/olive.jpg" alt="Olivier méditerranéen dans un pot en terre cuite" loading="lazy"><span>DES RACINES, DES LIENS.</span></div><div class="story-copy"><p class="eyebrow">BIENVENUE CHEZ MAISON FLORA</p><h2>Bien plus que des plantes.<br>Une façon de <em>vivre.</em></h2><p>Nous croyons qu’un peu de vert peut tout changer. Un balcon qui s’éveille, un jardin qui prend vie, une rose que l’on offre… La nature rend les choses simples extraordinaires.</p><p>Depuis 2020, nous sélectionnons avec passion des plantes adaptées à nos jardins et au climat algérien. Pour que le beau prenne racine, chez vous.</p><a href="#newsletter" class="underlined-link">Cultivons le lien <span>↗</span></a></div></section>
-    <section class="newsletter" id="newsletter"><div><p class="eyebrow">LES LETTRES DU JARDIN</p><h2>Un peu de nature dans <em>votre boîte mail.</em></h2><p>Nos conseils, nos nouveautés et les petites attentions de la maison.</p></div><form id="newsletter-form"><label class="sr-only" for="email">Votre adresse e-mail</label><div class="email-field"><input id="email" type="email" placeholder="Votre adresse e-mail" required autocomplete="email"><button type="submit" aria-label="S’inscrire à la newsletter">↗</button></div><p id="newsletter-status">En vous inscrivant, vous acceptez de recevoir nos lettres. Rien de plus.</p></form></section>
-  </main>
-  <footer><a class="footer-brand" href="#">maison flora<span>La nature, avec délicatesse.</span></a><div><a href="#collection">La collection</a><a href="#maison">Notre maison</a><button class="text-button" id="delivery-info">Livraison & conseils</button></div><p><span>© <span id="year">2026</span> Maison Flora. Cultivé avec amour en Algérie.</span><span>Prix en dinars algériens (DA).</span></p></footer>
-  <div class="overlay" id="overlay" hidden></div><aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1" hidden><div class="drawer-heading"><div><p class="eyebrow">UN PEU DE BONHEUR</p><h2 id="cart-title">Votre <em>panier.</em></h2></div><button class="icon-button" id="close-cart" aria-label="Fermer le panier">✕</button></div><div id="cart-items"></div><div class="cart-summary" id="cart-summary"><p class="shipping-message" id="shipping-message"></p><div><span>Sous-total</span><strong id="cart-total">0 DA</strong></div><p>Frais de livraison confirmés avant toute commande.</p><button class="button primary" id="checkout">Préparer ma commande <span>↗</span></button><p class="checkout-note">Paiement à la livraison · Sans paiement en ligne</p></div><div id="checkout-form-container" hidden><form id="checkout-form"><h3>Vos coordonnées</h3><p>Préparez votre récapitulatif, sans engagement.</p><label>Nom complet<input name="name" autocomplete="name" required></label><label>Téléphone<input name="phone" type="tel" autocomplete="tel" pattern="[+0-9 ()-]{8,20}" required></label><label>Wilaya et adresse<textarea name="address" autocomplete="street-address" required></textarea></label><button class="button primary" type="submit">Créer le récapitulatif <span>↗</span></button><p class="checkout-note">Boutique de démonstration : aucune commande n’est transmise.</p></form></div></aside>
-  <dialog id="info-dialog"><button class="icon-button" id="close-info" aria-label="Fermer">✕</button><p class="eyebrow">LES ATTENTIONS DE LA MAISON</p><h2>À vos <em>petits soins.</em></h2><h3>Une livraison soignée</h3><p>La livraison est offerte dès 12 000 DA d’achat. En dessous, les frais et délais dépendent de votre wilaya et doivent être confirmés avant commande.</p><h3>Un bon départ pour vos plantes</h3><p>Déballez délicatement votre plante, vérifiez l’humidité de la terre et placez-la quelques jours à l’abri du soleil direct. Arrosez au pied et privilégiez un pot bien drainé.</p><p class="demo-note">Cette boutique est une démonstration. Les prix sont indicatifs et aucune commande n’est envoyée à un vendeur.</p></dialog>
-  <div class="toast" id="toast" role="status" hidden></div>
-  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg"><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.9a5.5 5.5 0 0 0-7.8 0L12 6l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-9.3a5.5 5.5 0 0 0 0-7.8Z" transform="translate(1 0) scale(.92)"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></symbol><symbol id="i-leaf" viewBox="0 0 32 32"><path d="M8 25C-2 8 21 9 26 3c4 18-4 25-15 20M5 29 23 10"/></symbol><symbol id="i-truck" viewBox="0 0 32 32"><path d="M3 8h17v15H3zM20 13h5l5 6v4H20M2 13h9M1 17h7"/><circle cx="9" cy="25" r="3"/><circle cx="25" cy="25" r="3"/></symbol><symbol id="i-pot" viewBox="0 0 32 32"><path d="M8 19h16l-3 11H11L8 19ZM6 16h20v3H6zM16 16V6c-8 0-8-5-8-5s10-1 8 9c0-8 9-7 9-7s0 8-9 8"/></symbol><symbol id="i-shield" viewBox="0 0 32 32"><path d="m16 2 12 5v9c0 8-12 14-12 14S4 24 4 16V7L16 2Z"/><path d="m10 15 4 4 8-8"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol></svg>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' 'sha256-bfn9/qCPM3GhfpP+ggggw5Tum6zI4JWiYfEZbN+sjSE='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#354635" />
+    <meta
+      name="description"
+      content="Maison Flora, roses choisies et plantes de jardin en Algérie. Découvrez notre sélection botanique et cultivez votre petit bonheur. Prix en dinars algériens."
+    />
+    <title>Roses et plantes de jardin en Algérie | Maison Flora</title>
+    <link rel="canonical" href="https://bersisamdoc-dev.github.io/flowers/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_DZ" />
+    <meta property="og:site_name" content="Maison Flora" />
+    <meta
+      property="og:title"
+      content="Maison Flora — Roses et plantes de jardin en Algérie"
+    />
+    <meta
+      property="og:description"
+      content="Des roses délicates, des plantes de caractère et des conseils pour votre jardin. Découvrez notre sélection en dinars algériens."
+    />
+    <meta
+      property="og:url"
+      content="https://bersisamdoc-dev.github.io/flowers/"
+    />
+    <meta
+      property="og:image"
+      content="https://bersisamdoc-dev.github.io/flowers/assets/social-cover.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Roses de jardin rose poudré dans un feuillage vert"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Maison Flora — Roses et plantes en Algérie"
+    />
+    <meta
+      name="twitter:description"
+      content="Une collection botanique en dinars algériens, pour faire fleurir vos espaces."
+    />
+    <meta
+      name="twitter:image"
+      content="https://bersisamdoc-dev.github.io/flowers/assets/social-cover.jpg"
+    />
+    <meta name="twitter:image:alt" content="Roses de jardin rose poudré" />
+    <link
+      rel="preload"
+      href="assets/fonts/playfair-display-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Maison Flora",
+        "url": "https://bersisamdoc-dev.github.io/flowers/",
+        "inLanguage": "fr-DZ",
+        "description": "Catalogue de démonstration de roses et plantes de jardin en Algérie, prix indicatifs en dinars algériens."
+      }
+    </script>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="stylesheet"
+      href="styles.css"
+    integrity="sha384-jFQukaSamaQV0Oht5mBYiX2KL81dKYeqt7iqciCogN4XrqV9q0B8F0u/zyqktJgh" crossorigin="anonymous">
+    <script
+      src="app.js"
+      defer
+     integrity="sha384-vk99KO2gsU+pVmmdD8rm/w2AbDS1t5qi31U/3GQ06HTVy0XXRlo3BHThxfWguOZP" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Aller au contenu</a>
+    <div class="announcement">
+      <span>Un peu de nature, beaucoup de bonheur.</span
+      ><span
+        >Livraison offerte dès 12 000 DA <span aria-hidden="true">↗</span></span
+      >
+    </div>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Maison Flora, accueil"
+        ><svg viewBox="0 0 40 48" aria-hidden="true">
+          <path
+            d="M20 44V20m0 15C5 36 4 24 4 24s14-3 16 11Zm0-8C35 28 36 16 36 16s-14-3-16 11ZM20 20C7 17 10 5 10 5s12 2 10 15Zm0 0C33 17 30 5 30 5s-12 2-10 15Z"
+          /></svg
+        ><span>maison flora<small>L’ART DE CULTIVER LE BEAU</small></span></a
+      >
+      <nav class="desktop-nav" aria-label="Navigation principale">
+        <a class="active" href="#">Accueil</a
+        ><a href="#collection" data-nav-filter="all">La boutique</a
+        ><a href="#collection" data-nav-filter="roses">Nos roses</a
+        ><a href="#collection" data-nav-filter="plantes">Plantes de jardin</a
+        ><a href="#maison">Notre maison</a>
+      </nav>
+      <div class="header-actions js-control" hidden>
+        <button
+          class="icon-button"
+          id="search-toggle"
+          aria-controls="search-panel"
+          aria-label="Rechercher"
+          aria-expanded="false"
+        >
+          <svg aria-hidden="true"><use href="#i-search" /></svg></button
+        ><button
+          class="icon-button favorites-toggle"
+          aria-label="Afficher mes favoris"
+          aria-pressed="false"
+        >
+          <svg aria-hidden="true"><use href="#i-heart" /></svg
+          ><span class="favorite-dot" hidden></span></button
+        ><button class="icon-button cart-toggle" aria-label="Ouvrir le panier">
+          <svg aria-hidden="true"><use href="#i-bag" /></svg
+          ><span id="cart-count">0</span></button
+        ><button
+          class="icon-button menu-toggle"
+          aria-controls="mobile-nav"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+        >
+          <svg aria-hidden="true"><use href="#i-menu" /></svg>
+        </button>
+      </div>
+    </header>
+    <div class="search-panel" id="search-panel" hidden>
+      <label for="search">Que souhaitez-vous faire fleurir ?</label>
+      <div>
+        <input
+          type="search"
+          id="search"
+          maxlength="100"
+          placeholder="Un rosier, de la lavande…"
+        /><button id="search-submit" class="text-button">
+          Rechercher <span>↗</span>
+        </button>
+      </div>
+    </div>
+    <nav
+      class="mobile-nav"
+      id="mobile-nav"
+      aria-label="Navigation mobile"
+      hidden
+    >
+      <a href="#collection" data-nav-filter="all">La boutique</a
+      ><a href="#collection" data-nav-filter="roses">Nos roses</a
+      ><a href="#collection" data-nav-filter="plantes">Plantes de jardin</a
+      ><a href="#maison">Notre maison</a>
+    </nav>
+    <main id="main-content" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="tiny-leaf">✳</span> ROSES & PLANTES DE JARDIN EN
+            ALGÉRIE
+          </p>
+          <h1 id="hero-title">La nature,<br />avec <em>délicatesse.</em></h1>
+          <p class="hero-description">
+            Des roses d’exception et des plantes de caractère,<br
+              class="desktop-break"
+            />
+            choisies avec amour pour faire fleurir vos espaces<br
+              class="desktop-break"
+            />
+            et vos petits bonheurs.
+          </p>
+          <a class="button primary" href="#collection"
+            >Explorer la collection <span>↗</span></a
+          >
+          <div class="hero-proof">
+            <div class="proof-flower">✺</div>
+            <p>
+              Élevées avec soin.<br /><strong>Aimées pour longtemps.</strong>
+            </p>
+            <span class="proof-line"></span
+            ><span class="handwritten">Naturellement vôtre.</span>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img
+            src="assets/rose-garden.webp"
+            srcset="
+              assets/rose-garden-480.webp 480w,
+              assets/rose-garden.webp     928w
+            "
+            sizes="(max-width: 540px) 100vw, 50vw"
+            width="928"
+            height="1152"
+            decoding="async"
+            alt="Roses de jardin rose poudré baignées de lumière"
+            fetchpriority="high"
+          />
+          <div class="image-shade"></div>
+          <span class="image-caption">LE BONHEUR PREND RACINE.</span>
+          <div class="garden-seal">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <path
+                  id="circle"
+                  d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"
+                />
+              </defs>
+              <text>
+                <textPath href="#circle">
+                  MAISON FLORA · LA NATURE EN HÉRITAGE ·
+                </textPath>
+              </text></svg
+            ><span>✳</span>
+          </div>
+          <div class="photo-note">
+            <span class="note-line"></span> La beauté, à l’état naturel.
+          </div>
+          <div class="hero-image-bottom">
+            <span>LA COLLECTION BOTANIQUE</span><span>ROSIERS DE JARDIN</span>
+          </div>
+        </div>
+      </section>
+      <section class="benefits" aria-label="Nos engagements">
+        <div>
+          <svg aria-hidden="true"><use href="#i-leaf" /></svg
+          ><span
+            >Des plantes saines<small>Élevées avec soin et passion</small></span
+          >
+        </div>
+        <div>
+          <svg aria-hidden="true"><use href="#i-truck" /></svg
+          ><span
+            >Livraison soignée<small
+              >Jusqu’à votre porte, en Algérie</small
+            ></span
+          >
+        </div>
+        <div>
+          <svg aria-hidden="true"><use href="#i-pot" /></svg
+          ><span
+            >Des conseils qui font grandir<small
+              >À vos côtés, même après l’achat</small
+            ></span
+          >
+        </div>
+        <div>
+          <svg aria-hidden="true"><use href="#i-shield" /></svg
+          ><span
+            >Paiement à la livraison<small
+              >Commandez en toute sérénité</small
+            ></span
+          >
+        </div>
+      </section>
+      <section
+        class="collection section-container"
+        id="collection"
+        aria-labelledby="collection-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">LA SÉLECTION MAISON FLORA</p>
+            <h2 id="collection-title">Vos prochains <em>coups de cœur.</em></h2>
+          </div>
+          <a href="#products" class="underlined-link" id="view-all"
+            >Toute la collection <span>↗</span></a
+          >
+        </div>
+        <div class="collection-toolbar js-control" hidden>
+          <div class="filters" role="group" aria-label="Filtrer la collection">
+            <button class="filter active" data-filter="all" aria-pressed="true">
+              Tout découvrir <span>06</span></button
+            ><button class="filter" data-filter="roses" aria-pressed="false">
+              Nos roses</button
+            ><button class="filter" data-filter="plantes" aria-pressed="false">
+              Plantes de jardin</button
+            ><button
+              class="filter"
+              data-filter="favorites"
+              aria-pressed="false"
+            >
+              Mes favoris <svg aria-hidden="true"><use href="#i-heart" /></svg>
+            </button>
+          </div>
+          <span class="selection-note"
+            ><span></span> Une sélection qui suit les saisons</span
+          >
+        </div>
+        <p class="catalog-notice">
+          Collection de démonstration · Prix indicatifs en DA · Aucune commande
+          réelle
+        </p>
+        <div class="catalog-controls js-control" hidden>
+          <p id="results-count" role="status" aria-live="polite"></p>
+          <label for="sort"
+            >Trier par
+            <select id="sort">
+              <option value="featured">Sélection maison</option>
+              <option value="price-asc">Prix croissant</option>
+              <option value="price-desc">Prix décroissant</option>
+              <option value="name">Nom : A–Z</option>
+            </select></label
+          >
+        </div>
+        <div class="products" id="products">
+          <article
+            class="product-card"
+            id="produit-eden"
+            data-product="eden"
+            data-category="roses"
+            data-price="3500"
+          >
+            <div class="product-image">
+              <img
+                src="assets/rose-garden.webp"
+                srcset="
+                  assets/rose-garden-480.webp 480w,
+                  assets/rose-garden.webp     928w
+                "
+                sizes="(max-width: 540px) 44vw, (max-width: 800px) 43vw, 23vw"
+                width="928"
+                height="1152"
+                alt="Rosier Pierre de Ronsard"
+                loading="lazy"
+                decoding="async"
+              /><span class="product-tag warm">Le coup de cœur</span
+              ><button
+                class="product-favorite js-control"
+                data-favorite="eden"
+                aria-label="Ajouter aux favoris : Rosier Pierre de Ronsard"
+                aria-pressed="false"
+                hidden
+              >
+                <svg aria-hidden="true"><use href="#i-heart" /></svg>
+              </button>
+            </div>
+            <p class="product-category">Rosier grimpant</p>
+            <div class="product-title-row">
+              <h3>
+                <button
+                  class="product-detail-button"
+                  data-detail="eden"
+                  disabled
+                >
+                  Rosier Pierre de Ronsard
+                </button>
+              </h3>
+            </div>
+            <p class="product-description">
+              Des roses généreuses, un charme intemporel.
+            </p>
+            <div class="product-bottom">
+              <span class="product-price"
+                >3 500 DA<span class="old-price">4 200 DA</span></span
+              ><button
+                class="add-button js-control"
+                data-add="eden"
+                aria-label="Ajouter Rosier Pierre de Ronsard au panier"
+                hidden
+              >
+                Ajouter <span aria-hidden="true">+</span>
+              </button>
+            </div>
+          </article>
+          <article
+            class="product-card"
+            id="produit-lavande"
+            data-product="lavande"
+            data-category="plantes"
+            data-price="1800"
+          >
+            <div class="product-image">
+              <img
+                src="assets/lavender.webp"
+                srcset="
+                  assets/lavender-480.webp 480w,
+                  assets/lavender.webp     928w
+                "
+                sizes="(max-width: 540px) 44vw, (max-width: 800px) 43vw, 23vw"
+                width="928"
+                height="1152"
+                alt="Lavande de Provence"
+                loading="lazy"
+                decoding="async"
+              /><span class="product-tag">Facile à vivre</span
+              ><button
+                class="product-favorite js-control"
+                data-favorite="lavande"
+                aria-label="Ajouter aux favoris : Lavande de Provence"
+                aria-pressed="false"
+                hidden
+              >
+                <svg aria-hidden="true"><use href="#i-heart" /></svg>
+              </button>
+            </div>
+            <p class="product-category">Plante aromatique</p>
+            <div class="product-title-row">
+              <h3>
+                <button
+                  class="product-detail-button"
+                  data-detail="lavande"
+                  disabled
+                >
+                  Lavande de Provence
+                </button>
+              </h3>
+            </div>
+            <p class="product-description">
+              Un parfum d’été pour votre jardin.
+            </p>
+            <div class="product-bottom">
+              <span class="product-price">1 800 DA</span
+              ><button
+                class="add-button js-control"
+                data-add="lavande"
+                aria-label="Ajouter Lavande de Provence au panier"
+                hidden
+              >
+                Ajouter <span aria-hidden="true">+</span>
+              </button>
+            </div>
+          </article>
+          <article
+            class="product-card"
+            id="produit-iceberg"
+            data-product="iceberg"
+            data-category="roses"
+            data-price="2800"
+          >
+            <div class="product-image">
+              <img
+                src="assets/white-roses.webp"
+                srcset="
+                  assets/white-roses-480.webp 480w,
+                  assets/white-roses.webp     928w
+                "
+                sizes="(max-width: 540px) 44vw, (max-width: 800px) 43vw, 23vw"
+                width="928"
+                height="1152"
+                alt="Rosier Iceberg"
+                loading="lazy"
+                decoding="async"
+              /><span class="product-tag">Floraison généreuse</span
+              ><button
+                class="product-favorite js-control"
+                data-favorite="iceberg"
+                aria-label="Ajouter aux favoris : Rosier Iceberg"
+                aria-pressed="false"
+                hidden
+              >
+                <svg aria-hidden="true"><use href="#i-heart" /></svg>
+              </button>
+            </div>
+            <p class="product-category">Rosier buisson</p>
+            <div class="product-title-row">
+              <h3>
+                <button
+                  class="product-detail-button"
+                  data-detail="iceberg"
+                  disabled
+                >
+                  Rosier Iceberg
+                </button>
+              </h3>
+            </div>
+            <p class="product-description">
+              L’élégance d’une floraison blanc pur.
+            </p>
+            <div class="product-bottom">
+              <span class="product-price">2 800 DA</span
+              ><button
+                class="add-button js-control"
+                data-add="iceberg"
+                aria-label="Ajouter Rosier Iceberg au panier"
+                hidden
+              >
+                Ajouter <span aria-hidden="true">+</span>
+              </button>
+            </div>
+          </article>
+          <article
+            class="product-card"
+            id="produit-olivier"
+            data-product="olivier"
+            data-category="plantes"
+            data-price="6500"
+          >
+            <div class="product-image">
+              <img
+                src="assets/olive.webp"
+                srcset="assets/olive-480.webp 480w, assets/olive.webp 928w"
+                sizes="(max-width: 540px) 44vw, (max-width: 800px) 43vw, 23vw"
+                width="928"
+                height="1152"
+                alt="Olivier méditerranéen"
+                loading="lazy"
+                decoding="async"
+              /><span class="product-tag warm">La touche du Sud</span
+              ><button
+                class="product-favorite js-control"
+                data-favorite="olivier"
+                aria-label="Ajouter aux favoris : Olivier méditerranéen"
+                aria-pressed="false"
+                hidden
+              >
+                <svg aria-hidden="true"><use href="#i-heart" /></svg>
+              </button>
+            </div>
+            <p class="product-category">Arbre de jardin</p>
+            <div class="product-title-row">
+              <h3>
+                <button
+                  class="product-detail-button"
+                  data-detail="olivier"
+                  disabled
+                >
+                  Olivier méditerranéen
+                </button>
+              </h3>
+            </div>
+            <p class="product-description">
+              Un petit air de Méditerranée, chez vous.
+            </p>
+            <div class="product-bottom">
+              <span class="product-price">6 500 DA</span
+              ><button
+                class="add-button js-control"
+                data-add="olivier"
+                aria-label="Ajouter Olivier méditerranéen au panier"
+                hidden
+              >
+                Ajouter <span aria-hidden="true">+</span>
+              </button>
+            </div>
+          </article>
+          <article
+            class="product-card"
+            id="produit-blanche"
+            data-product="blanche"
+            data-category="roses"
+            data-price="3200"
+          >
+            <div class="product-image">
+              <img
+                src="assets/white-roses.webp"
+                srcset="
+                  assets/white-roses-480.webp 480w,
+                  assets/white-roses.webp     928w
+                "
+                sizes="(max-width: 540px) 44vw, (max-width: 800px) 43vw, 23vw"
+                width="928"
+                height="1152"
+                alt="Rosier Blanc de Jardin"
+                loading="lazy"
+                decoding="async"
+              /><span class="product-tag">Sélection maison</span
+              ><button
+                class="product-favorite js-control"
+                data-favorite="blanche"
+                aria-label="Ajouter aux favoris : Rosier Blanc de Jardin"
+                aria-pressed="false"
+                hidden
+              >
+                <svg aria-hidden="true"><use href="#i-heart" /></svg>
+              </button>
+            </div>
+            <p class="product-category">Rosier paysager</p>
+            <div class="product-title-row">
+              <h3>
+                <button
+                  class="product-detail-button"
+                  data-detail="blanche"
+                  disabled
+                >
+                  Rosier Blanc de Jardin
+                </button>
+              </h3>
+            </div>
+            <p class="product-description">
+              Une touche de lumière pour vos massifs.
+            </p>
+            <div class="product-bottom">
+              <span class="product-price">3 200 DA</span
+              ><button
+                class="add-button js-control"
+                data-add="blanche"
+                aria-label="Ajouter Rosier Blanc de Jardin au panier"
+                hidden
+              >
+                Ajouter <span aria-hidden="true">+</span>
+              </button>
+            </div>
+          </article>
+          <article
+            class="product-card"
+            id="produit-lavande-duo"
+            data-product="lavande-duo"
+            data-category="plantes"
+            data-price="3200"
+          >
+            <div class="product-image">
+              <img
+                src="assets/lavender.webp"
+                srcset="
+                  assets/lavender-480.webp 480w,
+                  assets/lavender.webp     928w
+                "
+                sizes="(max-width: 540px) 44vw, (max-width: 800px) 43vw, 23vw"
+                width="928"
+                height="1152"
+                alt="Le duo de lavandes"
+                loading="lazy"
+                decoding="async"
+              /><span class="product-tag warm">À partager</span
+              ><button
+                class="product-favorite js-control"
+                data-favorite="lavande-duo"
+                aria-label="Ajouter aux favoris : Le duo de lavandes"
+                aria-pressed="false"
+                hidden
+              >
+                <svg aria-hidden="true"><use href="#i-heart" /></svg>
+              </button>
+            </div>
+            <p class="product-category">Duo de plantes aromatiques</p>
+            <div class="product-title-row">
+              <h3>
+                <button
+                  class="product-detail-button"
+                  data-detail="lavande-duo"
+                  disabled
+                >
+                  Le duo de lavandes
+                </button>
+              </h3>
+            </div>
+            <p class="product-description">
+              Deux fois plus de douceur au jardin.
+            </p>
+            <div class="product-bottom">
+              <span class="product-price"
+                >3 200 DA<span class="old-price">3 600 DA</span></span
+              ><button
+                class="add-button js-control"
+                data-add="lavande-duo"
+                aria-label="Ajouter Le duo de lavandes au panier"
+                hidden
+              >
+                Ajouter <span aria-hidden="true">+</span>
+              </button>
+            </div>
+          </article>
+        </div>
+        <noscript
+          ><p class="no-script">
+            Le catalogue reste consultable. Activez JavaScript pour utiliser la
+            recherche, les filtres, les favoris et le panier.
+          </p></noscript
+        >
+        <p id="empty-state" hidden>
+          Aucune plante ne correspond à votre recherche.
+          <button class="text-button" id="reset-filters">
+            Tout découvrir ↗
+          </button>
+        </p>
+        <div class="collection-bottom">
+          <span>Un jardin qui vous ressemble commence ici.</span
+          ><button class="underlined-link js-control" hidden id="show-more">
+            Découvrir plus de plantes <span>↓</span>
+          </button>
+        </div>
+      </section>
+      <section class="story section-container" id="maison">
+        <div class="story-image">
+          <img
+            src="assets/olive.webp"
+            srcset="assets/olive-480.webp 480w, assets/olive.webp 928w"
+            sizes="(max-width: 540px) 100vw, 50vw"
+            width="928"
+            height="1152"
+            decoding="async"
+            alt="Olivier méditerranéen dans un pot en terre cuite"
+            loading="lazy"
+          /><span>DES RACINES, DES LIENS.</span>
+        </div>
+        <div class="story-copy">
+          <p class="eyebrow">BIENVENUE CHEZ MAISON FLORA</p>
+          <h2>Bien plus que des plantes.<br />Une façon de <em>vivre.</em></h2>
+          <p>
+            Nous croyons qu’un peu de vert peut tout changer. Un balcon qui
+            s’éveille, un jardin qui prend vie, une rose que l’on offre… La
+            nature rend les choses simples extraordinaires.
+          </p>
+          <p>
+            Notre collection met à l’honneur des plantes pour les jardins et les
+            balcons algériens. Consultez nos conseils pour choisir selon votre
+            exposition et votre région. Pour que le beau prenne racine, chez
+            vous.
+          </p>
+          <a href="#newsletter" class="underlined-link"
+            >Cultivons le lien <span>↗</span></a
+          >
+        </div>
+      </section>
+      <section
+        class="faq section-container"
+        id="conseils"
+        aria-labelledby="faq-title"
+      >
+        <div>
+          <p class="eyebrow">LES BONS GESTES, TOUT SIMPLEMENT</p>
+          <h2 id="faq-title">
+            Un jardin heureux,<br />ça se <em>cultive.</em>
+          </h2>
+          <p>
+            Quelques repères pour bien commencer.<br />Chaque plante a son
+            rythme, chaque jardin son histoire.
+          </p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>
+              Quelles plantes choisir pour un jardin en Algérie ?
+            </summary>
+            <p>
+              L’olivier et la lavande apprécient le soleil et un sol bien
+              drainé. Les rosiers aiment une exposition lumineuse et un arrosage
+              régulier au pied. Adaptez toujours votre choix à votre région :
+              littoral, Hauts Plateaux et Sud ont des besoins différents.
+            </p>
+          </details>
+          <details>
+            <summary>Comment prendre soin de mon rosier ?</summary>
+            <p>
+              Choisissez un endroit aéré, avec environ six heures de soleil et
+              protégé des fortes chaleurs. Arrosez la terre plutôt que le
+              feuillage, sans eau stagnante. Retirez les fleurs fanées et
+              adaptez la taille à la variété.
+            </p>
+          </details>
+          <details>
+            <summary>Les prix sont-ils affichés en dinars algériens ?</summary>
+            <p>
+              Oui, tous les prix sont indiqués en DA (code monétaire DZD). Ce
+              catalogue est une démonstration : les prix sont indicatifs, et les
+              frais de livraison éventuels restent à confirmer.
+            </p>
+          </details>
+          <details>
+            <summary>Puis-je passer une vraie commande sur ce site ?</summary>
+            <p>
+              Pas encore. Le panier permet de préparer et télécharger un
+              récapitulatif sur votre appareil. Aucune commande, donnée
+              personnelle ou demande de paiement n’est transmise à un vendeur.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="newsletter" id="newsletter">
+        <div>
+          <p class="eyebrow">LES LETTRES DU JARDIN</p>
+          <h2>Un peu de nature dans <em>votre boîte mail.</em></h2>
+          <p>
+            Nos conseils, nos nouveautés et les petites attentions de la maison.
+          </p>
+        </div>
+        <form id="newsletter-form">
+          <label class="sr-only" for="email">Votre adresse e-mail</label>
+          <div class="email-field">
+            <input
+              id="email"
+              maxlength="254"
+              aria-describedby="newsletter-status"
+              type="email"
+              placeholder="Votre adresse e-mail"
+              required
+              autocomplete="email"
+            /><button type="submit" aria-label="S’inscrire à la newsletter">
+              ↗
+            </button>
+          </div>
+          <p id="newsletter-status" role="status">
+            Formulaire de démonstration : votre adresse n’est ni envoyée ni
+            conservée.
+          </p>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <a class="footer-brand" href="#"
+        >maison flora<span>La nature, avec délicatesse.</span></a
+      >
+      <div>
+        <a href="#collection">La collection</a><a href="#maison">Notre maison</a
+        ><button class="text-button" id="delivery-info">
+          Livraison & conseils</button
+        ><button class="text-button" id="privacy-info">Confidentialité</button>
+      </div>
+      <p>
+        <span
+          >© <span id="year">2026</span> Maison Flora. Cultivé avec amour en
+          Algérie.</span
+        ><span>Prix en dinars algériens (DA).</span>
+      </p>
+    </footer>
+    <div class="overlay" id="overlay" hidden></div>
+    <aside
+      class="cart-drawer"
+      id="cart-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cart-title"
+      tabindex="-1"
+      hidden
+    >
+      <div class="drawer-heading">
+        <div>
+          <p class="eyebrow">UN PEU DE BONHEUR</p>
+          <h2 id="cart-title">Votre <em>panier.</em></h2>
+        </div>
+        <button
+          class="icon-button"
+          id="close-cart"
+          aria-label="Fermer le panier"
+        >
+          ✕
+        </button>
+      </div>
+      <div id="cart-items"></div>
+      <div class="cart-summary" id="cart-summary">
+        <p class="shipping-message" id="shipping-message"></p>
+        <div><span>Sous-total</span><strong id="cart-total">0 DA</strong></div>
+        <p>Frais de livraison confirmés avant toute commande.</p>
+        <button class="button primary" id="checkout">
+          Préparer ma commande <span>↗</span>
+        </button>
+        <p class="checkout-note">
+          Paiement à la livraison · Sans paiement en ligne
+        </p>
+      </div>
+      <div id="checkout-form-container" hidden>
+        <form id="checkout-form">
+          <h3>Vos coordonnées</h3>
+          <p>Préparez votre récapitulatif, sans engagement.</p>
+          <label
+            >Nom complet<input
+              name="name"
+              autocomplete="name"
+              minlength="2"
+              maxlength="80"
+              required /></label
+          ><label
+            >Téléphone<input
+              name="phone"
+              inputmode="tel"
+              maxlength="20"
+              type="tel"
+              autocomplete="tel"
+              pattern="[+0-9 ()-]{8,20}"
+              required /></label
+          ><label
+            >Wilaya et adresse<textarea
+              name="address"
+              autocomplete="street-address"
+              minlength="8"
+              maxlength="400"
+              required
+            ></textarea></label
+          ><button class="button primary" type="submit">
+            Créer le récapitulatif <span>↗</span>
+          </button>
+          <p class="checkout-note">
+            Boutique de démonstration : aucune commande n’est transmise.
+          </p>
+        </form>
+      </div>
+    </aside>
+    <dialog id="info-dialog" aria-labelledby="info-title">
+      <button class="icon-button" id="close-info" aria-label="Fermer">✕</button>
+      <p class="eyebrow">LES ATTENTIONS DE LA MAISON</p>
+      <h2 id="info-title">À vos <em>petits soins.</em></h2>
+      <h3>Une livraison soignée</h3>
+      <p>
+        La livraison est offerte dès 12 000 DA d’achat. En dessous, les frais et
+        délais dépendent de votre wilaya et doivent être confirmés avant
+        commande.
+      </p>
+      <h3>Un bon départ pour vos plantes</h3>
+      <p>
+        Déballez délicatement votre plante, vérifiez l’humidité de la terre et
+        placez-la quelques jours à l’abri du soleil direct. Arrosez au pied et
+        privilégiez un pot bien drainé.
+      </p>
+      <p class="demo-note">
+        Cette boutique est une démonstration. Les prix sont indicatifs et aucune
+        commande n’est envoyée à un vendeur.
+      </p>
+    </dialog>
+    <dialog id="privacy-dialog" aria-labelledby="privacy-title">
+      <button
+        class="icon-button"
+        data-close-dialog="privacy-dialog"
+        aria-label="Fermer"
+      >
+        ✕
+      </button>
+      <p class="eyebrow">VOS DONNÉES, EN TOUTE SIMPLICITÉ</p>
+      <h2 id="privacy-title">Votre <em>confidentialité.</em></h2>
+      <p>
+        Cette démonstration ne contient ni publicité ni outil de suivi
+        analytique. Le panier et les identifiants de vos favoris sont conservés
+        uniquement dans le stockage local de votre navigateur, pour garder votre
+        sélection entre deux visites.
+      </p>
+      <p>
+        Le nom, le téléphone et l’adresse saisis servent uniquement au fichier
+        texte que vous téléchargez. Ils ne sont ni enregistrés dans le stockage
+        local par le site, ni envoyés à un vendeur. La newsletter n’envoie et ne
+        conserve aucune adresse e-mail.
+      </p>
+      <p>
+        GitHub Pages héberge le site et peut traiter des informations techniques
+        de connexion selon sa propre politique de confidentialité. Votre
+        navigateur peut également conserver les champs de formulaire selon ses
+        réglages.
+      </p>
+      <button class="button primary" id="clear-local-data">
+        Effacer mon panier et mes favoris <span aria-hidden="true">↗</span>
+      </button>
+      <p id="privacy-status" role="status"></p>
+    </dialog>
+    <dialog id="product-dialog" aria-labelledby="detail-title">
+      <button
+        class="icon-button"
+        data-close-dialog="product-dialog"
+        aria-label="Fermer la fiche plante"
+      >
+        ✕</button
+      ><img id="detail-image" alt="" width="480" height="600" />
+      <div class="detail-content">
+        <p class="eyebrow" id="detail-category"></p>
+        <h2 id="detail-title"></h2>
+        <p id="detail-description"></p>
+        <dl>
+          <div>
+            <dt>Exposition</dt>
+            <dd id="detail-sun"></dd>
+          </div>
+          <div>
+            <dt>Arrosage</dt>
+            <dd id="detail-water"></dd>
+          </div>
+        </dl>
+        <p class="detail-tip" id="detail-tip"></p>
+        <div class="detail-footer">
+          <strong id="detail-price"></strong
+          ><button class="button primary" id="detail-add">
+            Ajouter au panier <span aria-hidden="true">+</span>
+          </button>
+        </div>
+        <p class="checkout-note">
+          Visuel illustratif · Prix indicatif · Démonstration
+        </p>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" hidden></div>
+    <svg class="svg-library" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="6.5" />
+        <path d="m16 16 5 5" />
+      </symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24">
+        <path
+          d="M20.8 4.9a5.5 5.5 0 0 0-7.8 0L12 6l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-9.3a5.5 5.5 0 0 0 0-7.8Z"
+          transform="translate(1 0) scale(.92)"
+        />
+      </symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24">
+        <path d="M5 7h14l1 14H4L5 7Z" />
+        <path d="M8 8V6a4 4 0 0 1 8 0v2" />
+      </symbol>
+      <symbol id="i-leaf" viewBox="0 0 32 32">
+        <path d="M8 25C-2 8 21 9 26 3c4 18-4 25-15 20M5 29 23 10" />
+      </symbol>
+      <symbol id="i-truck" viewBox="0 0 32 32">
+        <path d="M3 8h17v15H3zM20 13h5l5 6v4H20M2 13h9M1 17h7" />
+        <circle cx="9" cy="25" r="3" />
+        <circle cx="25" cy="25" r="3" />
+      </symbol>
+      <symbol id="i-pot" viewBox="0 0 32 32">
+        <path
+          d="M8 19h16l-3 11H11L8 19ZM6 16h20v3H6zM16 16V6c-8 0-8-5-8-5s10-1 8 9c0-8 9-7 9-7s0 8-9 8"
+        />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 32 32">
+        <path d="m16 2 12 5v9c0 8-12 14-12 14S4 24 4 16V7L16 2Z" />
+        <path d="m10 15 4 4 8-8" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M3 6h18M3 12h18M3 18h18" />
+      </symbol>
+    </svg>
+  </body>
 </html>
